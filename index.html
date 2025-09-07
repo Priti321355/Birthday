@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Priti! 🎉 Made with Love by Alok</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for elegant/handwritten styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for social icons, etc. (optional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Confetti Container (will be filled by JS/CSS animation) -->
+    <div id="confetti-container"></div>
+
+    <!-- 1. Welcome Page -->
+    <header class="welcome-section section">
+        <div class="container">
+            <h1>Happy Birthday, Priti! 🎉</h1>
+            <p class="subtitle">This website is a special surprise, made just for you.</p>
+            <!-- Background music element, initially muted and looped -->
+            <audio id="backgroundMusic" src="music/default-chill.mp3" loop muted></audio>
+            <button id="unmuteButton" class="cta-button">Click to Enter & Play Music! ✨</button>
+        </div>
+    </header>
+
+    <!-- 2. Mood-Based Music Player -->
+    <section class="music-player-section section">
+        <div class="container">
+            <h2>Set the Mood! 🎶</h2>
+            <p>Choose the vibe you're feeling right now.</p>
+            <div class="mood-buttons">
+                <button class="mood-btn" id="chillMood" data-mood="chill">Chill 🧘‍♀️</button>
+                <button class="mood-btn" id="partyMood" data-mood="party">Party Vibe! 🥳</button>
+                <button class="mood-btn" id="nostalgiaMood" data-mood="nostalgia">Nostalgia 💖</button>
+            </div>
+            <p class="current-mood-display">Currently playing: <span id="currentMoodName">Chill</span></p>
+        </div>
+    </section>
+
+    <!-- 3. Memory Lane -->
+    <section class="memory-lane-section section">
+        <div class="container">
+            <h2>Memory Lane ✨</h2>
+            <p class="subtitle">A walk down memory lane, celebrating our special moments.</p>
+            <div class="memory-carousel">
+                <!-- Memories will be dynamically loaded or hardcoded here -->
+                <div class="memory-card">
+                    <img src="img/memory1.jpg" alt="Priti and Alok at sunset" loading="lazy">
+                    <h3>That Sunset Evening</h3>
+                    <p>Remember our first sunset together? It felt like magic! Every moment with you is precious.</p>
+                </div>
+                <div class="memory-card">
+                    <img src="img/memory2.jpg" alt="Priti's graduation day" loading="lazy">
+                    <h3>Your Graduation Day</h3>
+                    <p>So proud of you on your big day! Your hard work always inspires me.</p>
+                </div>
+                <div class="memory-card">
+                    <img src="img/memory3.jpg" alt="Fun trip to the mountains" loading="lazy">
+                    <h3>Mountain Adventure!</h3>
+                    <p>Our spontaneous trip to the mountains was unforgettable. More adventures to come!</p>
+                </div>
+                <!-- Add more memory cards as needed -->
+            </div>
+            <!-- Optional: Navigation for carousel (prev/next buttons) -->
+            <div class="carousel-nav">
+                <button class="nav-button" id="prevMemory">&lt;</button>
+                <button class="nav-button" id="nextMemory">&gt;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Quiz -->
+    <section class="quiz-section section">
+        <div class="container">
+            <h2>How Well Do You Know Priti? 🤔</h2>
+            <p class="subtitle">Test your knowledge about the birthday girl!</p>
+            <form id="pritiQuiz" class="quiz-form">
+                <div class="question-block">
+                    <p><strong>1. What's Priti's favorite color?</strong></p>
+                    <label><input type="radio" name="q1" value="pink"> Pink</label>
+                    <label><input type="radio" name="q1" value="blue"> Blue</label>
+                    <label><input type="radio" name="q1" value="purple"> Purple</label>
+                    <label><input type="radio" name="q1" value="yellow"> Yellow</label>
+                </div>
+                <div class="question-block">
+                    <p><strong>2. If Priti could travel anywhere, where would she go first?</strong></p>
+                    <label><input type="radio" name="q2" value="paris"> Paris</label>
+                    <label><input type="radio" name="q2" value="tokyo"> Tokyo</label>
+                    <label><input type="radio" name="q2" value="maldives"> Maldives</label>
+                    <label><input type="radio" name="q2" value="new-york"> New York</label>
+                </div>
+                <!-- Add more questions -->
+                <button type="submit" class="cta-button quiz-submit-button">Submit Answers!</button>
+            </form>
+            <div id="quizResult" class="quiz-result"></div>
+        </div>
+    </section>
+
+    <!-- 5. Message Wall -->
+    <section class="message-wall-section section">
+        <div class="container">
+            <h2>Heartfelt Wishes 💖</h2>
+            <p class="subtitle">Messages from your loved ones, and a special one from me.</p>
+            <div class="message-grid">
+                <div class="message-card">
+                    <p>"Happy Birthday, Priti! Wishing you endless joy and success. Love, Mom & Dad"</p>
+                    <span class="sender">- Mom & Dad</span>
+                </div>
+                <div class="message-card">
+                    <p>"To my dearest sister, may your day be as bright as your smile! ❤️"</p>
+                    <span class="sender">- Your Sister</span>
+                </div>
+                <div class="message-card my-message">
+                    <h3>My Special Message to Priti:</h3>
+                    <p id="typedMessage"></p>
+                    <!-- This will be typed out by JS -->
+                </div>
+                <!-- Add more message cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Surprise Reveal (Initially Hidden) -->
+    <section class="surprise-reveal-section section hidden">
+        <div class="container">
+            <h2>A Grand Surprise Just For You! 🎉</h2>
+            <p class="subtitle">You found it! This one's special...</p>
+            <div class="riddle-container">
+                <p><strong>Riddle:</strong> I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?</p>
+                <input type="text" id="riddleAnswer" placeholder="Your Answer Here">
+                <button id="checkRiddle" class="cta-button">Reveal My Gift!</button>
+            </div>
+            <div id="surpriseContent" class="surprise-content hidden">
+                <!-- This could be an embedded YouTube video, an image, or a custom animation -->
+                <h3>A Video Just For You!</h3>
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <p>And a heartfelt letter: *My dearest Priti, every day with you is a gift... [rest of your letter goes here]*</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section">
+        <div class="container">
+            <p>Made with love by Alok 💙</p>
+            <div class="social-links">
+                <a href="https://github.com/yourprofile" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <!-- Add more social links or a link to a shared album -->
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Libraries -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
